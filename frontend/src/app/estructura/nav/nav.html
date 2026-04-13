@@ -1,0 +1,83 @@
+<aside class="sidebar" [class.active]="isSidebarActive">
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">🛒</div>
+            <span>MiniMarket</span>
+        </div>
+        <button class="btn-close-sidebar d-md-none" (click)="onToggleSidebar()">
+            <i class="material-icons">close</i>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                <a routerLink="/dashboard" (click)="onToggleSidebar()">
+                    <i class="material-icons">dashboard</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/ventas" (click)="onToggleSidebar()">
+                    <i class="material-icons">point_of_sale</i>
+                    <span>Ventas</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/pedido" (click)="onToggleSidebar()">
+                    <i class="material-icons">local_mall</i>
+                    <span>Pedidos</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/compras" (click)="onToggleSidebar()">
+                    <i class="material-icons">shopping_cart</i>
+                    <span>Compras</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/productos" (click)="onToggleSidebar()">
+                    <i class="material-icons">inventory_2</i>
+                    <span>Productos</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/categorias" (click)="onToggleSidebar()">
+                    <i class="material-icons">category</i>
+                    <span>Categorías</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/clientes" (click)="onToggleSidebar()">
+                    <i class="material-icons">people</i>
+                    <span>Clientes</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/proveedores" (click)="onToggleSidebar()">
+                    <i class="material-icons">local_shipping</i>
+                    <span>Proveedores</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/ciudades" (click)="onToggleSidebar()">
+                    <i class="material-icons">location_city</i>
+                    <span>Ciudades</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/dptos" (click)="onToggleSidebar()">
+                    <i class="material-icons">apartment</i>
+                    <span>Departamentos</span>
+                </a>
+            </li>
+            <li class="nav-item" routerLinkActive="active">
+                <a routerLink="/usuarios" (click)="onToggleSidebar()">
+                    <i class="material-icons">admin_panel_settings</i>
+                    <span>Usuarios</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <app-footer></app-footer>
+</aside>

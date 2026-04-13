@@ -1,0 +1,17 @@
+<header class="header">
+    <div class="d-flex align-items-center gap-3">
+        <button class="btn-menu d-md-none" (click)="onToggleSidebar()">
+            <i class="material-icons">menu</i>
+        </button>
+        <div class="header-title">
+            <h1>Dashboard</h1>
+            <p class="header-subtitle">Resumen general del sistema</p>
+        </div>
+    </div>
+    <div class="header-actions">
+        <div class="date-display">
+            <i class="material-icons">calendar_today</i>
+            <span>{{ today | date:'dd/MM/yyyy' }}</span>
+        </div>
+    </div>
+</header>

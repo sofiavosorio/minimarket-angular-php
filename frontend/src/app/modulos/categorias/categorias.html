@@ -1,0 +1,96 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+      <h2 class="mb-1 fw-bold text-dark">Gestión de Categorías</h2>
+      <p class="text-muted mb-0">Administra las líneas de producto de tu minimarket</p>
+    </div>
+    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#categoriaModal" (click)="nuevo()">
+      <i class="bi bi-plus-circle me-2"></i>Nueva Categoría
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="alert custom-alert show shadow-sm fade-in" role="alert">
+    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+    <strong class="text-dark">{{ mensaje }}</strong>
+    <button type="button" class="btn-close" (click)="mensaje = ''" aria-label="Close"></button>
+  </div>
+
+  <div class="card shadow border-0 fade-in data-card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">ID</th>
+              <th>Nombre de Categoría</th>
+              <th>Descripción</th>
+              <th class="text-center pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cat of categorias">
+              <td class="ps-4 text-muted">#{{ cat.id_categoria }}</td>
+              <td>
+                <span class="badge category-badge text-dark fw-bold px-3 py-2">
+                  <i class="bi bi-tag text-primary me-2"></i>{{ cat.nombre }}
+                </span>
+              </td>
+              <td class="text-secondary small">{{ cat.descripcion || 'Sin descripción' }}</td>
+              <td class="text-center pe-4">
+                <button class="btn btn-icon btn-edit me-2" title="Editar" data-bs-toggle="modal"
+                  data-bs-target="#categoriaModal" (click)="editar(cat)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-icon btn-delete" title="Eliminar" (click)="eliminar(cat.id_categoria)">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="categorias.length === 0">
+              <td colspan="4" class="text-center text-muted py-5">
+                <i class="bi bi-inboxes display-4 d-block mb-3 opacity-50"></i>
+                No hay categorías registradas aún.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Crear/Editar -->
+<div class="modal fade" id="categoriaModal" tabindex="-1" aria-labelledby="categoriaModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold" id="categoriaModalLabel">
+          {{ editingId ? 'Editar' : 'Crear Nueva' }} Categoría
+        </h5>
+        <button type="button" class="btn-close bg-light rounded-circle" data-bs-dismiss="modal" aria-label="Close"
+          id="btnCerrarModal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form>
+          <div class="form-floating mb-3 custom-form-group">
+            <input type="text" class="form-control" id="catNombre" name="nombre" [(ngModel)]="objCategoria.nombre"
+              required [ngClass]="{'is-invalid': validarFormulario && !objCategoria.nombre}" placeholder="Ej. Lácteos">
+            <label for="catNombre">Nombre de la Categoría <span class="text-danger">*</span></label>
+            <div class="invalid-feedback ps-2">Se requiere un nombre para guardar.</div>
+          </div>
+          <div class="form-floating custom-form-group">
+            <textarea class="form-control" id="catDesc" name="descripcion" style="height: 100px"
+              [(ngModel)]="objCategoria.descripcion" placeholder="Detalles extra..."></textarea>
+            <label for="catDesc">Descripción (Opcional)</label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-top-0 pt-0 justify-content-between px-4 pb-4">
+        <button type="button" class="btn btn-light shadow-sm fw-bold px-4" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary shadow fw-bold px-5 btn-save" (click)="guardar()">
+          <i class="bi bi-save me-2"></i> {{ editingId ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

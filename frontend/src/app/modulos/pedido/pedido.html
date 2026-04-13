@@ -1,0 +1,106 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+      <h2 class="mb-1 fw-bold text-dark"><i class="bi bi-cart-check-fill text-primary me-2"></i>Gestión de Pedidos</h2>
+      <p class="text-muted mb-0">Listado y administración de órdenes de pedido</p>
+    </div>
+    <button class="btn btn-warning shadow-sm px-4 fw-medium" (click)="irAInsertar()">
+      <i class="bi bi-plus-circle me-2"></i>Insertar Pedido
+    </button>
+  </div>
+
+  <div class="card shadow border-0 fade-in data-card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">No. Venta</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Descripción</th>
+              <th>Total ($)</th>
+              <th>Vendedor</th>
+              <th class="text-center pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of pedidos">
+              <td class="ps-4 text-danger fw-bold">{{p.id_venta}}</td>
+              <td><span class="text-dark">{{p.fecha}}</span></td>
+              <td><span class="text-secondary">{{p.cliente}}</span></td>
+              <td>
+                  <button class="btn btn-outline-success btn-sm rounded-1 px-3" (click)="verProductos(p)">
+                      Ver Productos
+                  </button>
+              </td>
+              <td><span class="text-dark fw-bold">{{p.total | currency:'USD':'symbol':'1.2-2'}}</span></td>
+              <td><span class="text-secondary">{{p.usuario}}</span></td>
+              <td class="text-center pe-4">
+                <button class="btn btn-icon btn-edit me-2" title="Editar">
+                  <i class="bi bi-pencil-square text-primary fs-5"></i>
+                </button>
+                <button class="btn btn-icon btn-delete" title="Eliminar">
+                  <i class="bi bi-trash3 text-danger fs-5"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="pedidos.length === 0">
+              <td colspan="7" class="text-center text-muted py-5">
+                <i class="bi bi-inbox display-4 d-block mb-3 opacity-50"></i>
+                No hay pedidos registrados en el momento.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pantalla flotante (Modal) para Ver Productos según tu diseño amarillo -->
+<div class="modal fade show" *ngIf="modalAbierto" tabindex="-1" style="display: block; background: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg" style="background-color: #f7eabc; border-radius: 12px;">
+      <div class="modal-body p-5">
+
+        <!-- Tabla Estilo Minimalista -->
+        <table class="table table-borderless mx-auto mb-2" style="width: 90%; background-color: transparent;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(0,0,0,0.1);">
+              <th class="text-dark fw-bold pb-3 ps-2">Codigo</th>
+              <th class="text-dark fw-bold pb-3">Nombre</th>
+              <th class="text-dark fw-bold pb-3">V. unitario</th>
+              <th class="text-dark fw-bold pb-3 text-center">Cantidad</th>
+              <th class="text-dark fw-bold pb-3 text-end pe-2">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of pedidoSeleccionado?.productos">
+              <td class="py-3 text-dark ps-2">{{ item.prod.id_producto || item.prod.id | number:'3.0-0' }}</td>
+              <td class="py-3 text-dark">{{ item.prod.nombre }}</td>
+              <td class="py-3 text-dark">{{ item.prod.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+              <td class="py-3 text-dark text-center">{{ item.cantidad }}</td>
+              <td class="py-3 text-dark text-end pe-2">{{ item.subtotal | currency:'USD':'symbol':'1.2-2' }}</td>
+            </tr>
+            <tr *ngIf="!pedidoSeleccionado?.productos || pedidoSeleccionado?.productos.length === 0">
+               <td colspan="5" class="py-4 text-center text-muted">No hay productos guardados en este pedido.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Fila del TOTAL -->
+        <div class="d-flex justify-content-end text-dark align-items-center w-100 pe-4 mt-3 pt-3" style="border-top: 1px solid rgba(0,0,0,0.05); width: 90%; margin: auto;">
+          <strong class="me-4 fs-6">TOTAL:</strong>
+          <span class="fs-6 me-2">{{ pedidoSeleccionado?.total | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <!-- Botón de Cerrar (inferior izquierdo) -->
+        <div class="mt-4 ms-2 mb-2">
+          <button class="btn text-white px-4 py-2" style="background-color: #68727c; border: none; border-radius: 4px; font-weight: 500;" (click)="cerrarModal()">Cerrar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

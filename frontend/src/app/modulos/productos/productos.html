@@ -1,0 +1,125 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+      <h2 class="mb-1 fw-bold text-dark">Inventario de Productos</h2>
+      <p class="text-muted mb-0">Gestión de mercancía existente</p>
+    </div>
+    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#productoModal" (click)="nuevo()">
+      <i class="bi bi-box-seam me-2"></i>Nuevo Producto
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="alert custom-alert show shadow-sm fade-in" role="alert">
+    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+    <strong class="text-dark">{{ mensaje }}</strong>
+    <button type="button" class="btn-close" (click)="mensaje = ''" aria-label="Close"></button>
+  </div>
+
+  <div class="card shadow border-0 fade-in data-card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">Código</th>
+              <th>Descripción/Nombre</th>
+              <th>Precio ($)</th>
+              <th>Stock</th>
+              <th>Cat. / Prov.</th>
+              <th class="text-center pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let prod of productos">
+              <td class="ps-4 text-muted">#{{ prod.id_producto || prod.id }}</td>
+              <td><span class="fw-bold text-dark">{{ prod.nombre }}</span></td>
+              <td><span class="text-success fw-bold">${{ prod.precio }}</span></td>
+              <td>
+                <span class="badge" [ngClass]="prod.stock > 10 ? 'bg-info text-dark' : 'bg-danger'">
+                  {{ prod.stock }} unid.
+                </span>
+              </td>
+              <td>
+                <div class="small">
+                  <span class="d-block text-secondary"><i class="bi bi-tag-fill me-1"></i> C-{{ prod.id_categoria }}</span>
+                  <span class="d-block text-secondary"><i class="bi bi-truck me-1"></i> P-{{ prod.id_proveedor }}</span>
+                </div>
+              </td>
+              <td class="text-center pe-4">
+                <button class="btn btn-icon btn-edit me-2" title="Editar" data-bs-toggle="modal"
+                  data-bs-target="#productoModal" (click)="editar(prod)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-icon btn-delete" title="Eliminar" (click)="eliminar(prod.id_producto || prod.id)">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="productos.length === 0">
+              <td colspan="6" class="text-center text-muted py-5">
+                <i class="bi bi-box-open display-4 d-block mb-3 opacity-50"></i>
+                No hay productos en el inventario.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="productoModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold" id="modalLabel">
+          {{ editingId ? 'Editar' : 'Registrar Nuevo' }} Producto
+        </h5>
+        <button type="button" class="btn-close bg-light rounded-circle" data-bs-dismiss="modal" aria-label="Close" id="btnCerrarModal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form>
+          <div class="form-floating mb-3 custom-form-group">
+            <input type="text" class="form-control" name="nombre" [(ngModel)]="objProducto.nombre" required [ngClass]="{'is-invalid': validarFormulario && !objProducto.nombre}" placeholder="Nombre...">
+            <label>Nombre del Producto <span class="text-danger">*</span></label>
+            <div class="invalid-feedback ps-2">Requerido.</div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-floating mb-3 custom-form-group">
+                <input type="number" class="form-control" name="precio" [(ngModel)]="objProducto.precio" required [ngClass]="{'is-invalid': validarFormulario && !objProducto.precio}" placeholder="0.00">
+                <label>Precio Unitario ($) <span class="text-danger">*</span></label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-floating mb-3 custom-form-group">
+                <input type="number" class="form-control" name="stock" [(ngModel)]="objProducto.stock" required [ngClass]="{'is-invalid': validarFormulario && !objProducto.stock}" placeholder="0">
+                <label>Stock / Existencias <span class="text-danger">*</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-floating custom-form-group">
+                <input type="number" class="form-control" name="id_categoria" [(ngModel)]="objProducto.id_categoria" placeholder="1">
+                <label>ID Categoría</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-floating custom-form-group">
+                <input type="number" class="form-control" name="id_proveedor" [(ngModel)]="objProducto.id_proveedor" placeholder="1">
+                <label>ID Proveedor</label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-top-0 pt-0 mt-3 justify-content-between px-4 pb-4">
+        <button type="button" class="btn btn-light shadow-sm fw-bold px-4" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary shadow fw-bold px-5 btn-save" (click)="guardar()">
+          <i class="bi bi-save me-2"></i> {{ editingId ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

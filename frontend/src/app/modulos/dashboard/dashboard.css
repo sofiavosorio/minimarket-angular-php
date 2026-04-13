@@ -1,0 +1,62 @@
+.dashboard-container {
+  padding-bottom: 2rem;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-box {
+  background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="rgba(255,107,0,0.05)" stroke-width="10" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right -20px top -20px;
+}
+
+.kpi-card {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.kpi-card:hover {
+  transform: translateY(-8px);
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+
+.kpi-bg-icon {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  font-size: 100px;
+  color: rgba(0,0,0,0.02);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.custom-table th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--mm-text-muted);
+  border-bottom: 1px solid var(--mm-border);
+  padding: 1rem 0.5rem;
+}
+
+.custom-table td {
+  padding: 1rem 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none;
+}

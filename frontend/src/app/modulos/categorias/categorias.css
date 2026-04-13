@@ -1,0 +1,97 @@
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.data-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table th {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: #6c757d;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.table td {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.category-badge {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    letter-spacing: 0.2px;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: all 0.25s;
+    background-color: #f8f9fa;
+    color: #6c757d;
+}
+
+.btn-edit:hover {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    transform: translateY(-2px);
+}
+
+.btn-delete:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3);
+    transform: translateY(-2px);
+}
+
+.custom-modal {
+    border-radius: 20px;
+}
+
+.custom-form-group .form-control {
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    box-shadow: none;
+}
+
+.custom-form-group .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+.custom-alert {
+    background-color: #ffffff;
+    border-left: 4px solid #198754;
+}
+
+.btn-save {
+    border-radius: 12px;
+}

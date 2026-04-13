@@ -1,0 +1,41 @@
+/* Se reutilizan los estilos de css globales como se observó en otros módulos pero el archivo es necesario para el componente */
+.btn-icon {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-edit {
+  color: #0d6efd;
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.btn-edit:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-delete {
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.btn-delete:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

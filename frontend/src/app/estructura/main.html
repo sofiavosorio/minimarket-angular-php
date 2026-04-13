@@ -1,0 +1,16 @@
+<div class="app-container" [class.sidebar-mobile-active]="isSidebarActive">
+    <app-nav [isSidebarActive]="isSidebarActive" (toggleSidebar)="toggleSidebar()"></app-nav>
+
+    <!-- Overlay on mobile -->
+    <div class="sidebar-overlay d-md-none" *ngIf="isSidebarActive" (click)="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+
+        <!-- Router Outlet -->
+        <div class="content-wrapper">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

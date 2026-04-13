@@ -1,0 +1,212 @@
+<div class="dashboard-container fade-in">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/dashboard" class="text-orange text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+    </nav>
+
+    <!-- Welcome Section -->
+    <div class="welcome-box mb-4 p-4 rounded-4 bg-white shadow-sm border-start border-4 border-orange">
+        <h2 class="h4 mb-1 text-navy fw-800">¡Hola de nuevo, Admin! 👋</h2>
+        <p class="text-muted mb-0">Aquí tienes un resumen de cómo va el MiniMarket hoy.</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-4 mb-4">
+        <!-- Sales -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100 border-0 shadow-sm rounded-4 card-hover overflow-hidden">
+                <div class="card-body p-4 position-relative">
+                    <div class="icon-box gradient-orange text-white rounded-3 d-flex align-items-center justify-content-center mb-3 shadow-sm">
+                        <i class="material-icons">attach_money</i>
+                    </div>
+                    <h6 class="text-muted fw-semibold mb-1">Ventas Hoy</h6>
+                    <h3 class="fw-800 text-navy mb-0">$ 4,250.00</h3>
+                    <div class="mt-2 text-success small fw-semibold">
+                        <i class="material-icons" style="font-size: 14px; vertical-align: middle;">arrow_upward</i> 12.5% vs ayer
+                    </div>
+                    <div class="kpi-bg-icon"><i class="material-icons">attach_money</i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100 border-0 shadow-sm rounded-4 card-hover overflow-hidden">
+                <div class="card-body p-4 position-relative">
+                    <div class="icon-box gradient-purple text-white rounded-3 d-flex align-items-center justify-content-center mb-3 shadow-sm">
+                        <i class="material-icons">shopping_cart</i>
+                    </div>
+                    <h6 class="text-muted fw-semibold mb-1">Nuevos Pedidos</h6>
+                    <h3 class="fw-800 text-navy mb-0">128</h3>
+                    <div class="mt-2 text-success small fw-semibold">
+                        <i class="material-icons" style="font-size: 14px; vertical-align: middle;">arrow_upward</i> 5% vs ayer
+                    </div>
+                    <div class="kpi-bg-icon"><i class="material-icons">shopping_cart</i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOW STOCK -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100 border-0 shadow-sm rounded-4 card-hover overflow-hidden">
+                <div class="card-body p-4 position-relative">
+                    <div class="icon-box bg-danger text-white rounded-3 d-flex align-items-center justify-content-center mb-3 shadow-sm">
+                        <i class="material-icons">warning</i>
+                    </div>
+                    <h6 class="text-muted fw-semibold mb-1">Stock Bajo</h6>
+                    <h3 class="fw-800 text-navy mb-0">12<span class="fs-6 text-muted ms-1">prods</span></h3>
+                    <div class="mt-2 text-danger small fw-semibold">
+                        Requiere atención inmediata
+                    </div>
+                    <div class="kpi-bg-icon"><i class="material-icons">inventory_2</i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card kpi-card h-100 border-0 shadow-sm rounded-4 card-hover overflow-hidden">
+                <div class="card-body p-4 position-relative">
+                    <div class="icon-box gradient-cyan text-white rounded-3 d-flex align-items-center justify-content-center mb-3 shadow-sm">
+                        <i class="material-icons">groups</i>
+                    </div>
+                    <h6 class="text-muted fw-semibold mb-1">Clientes Activos</h6>
+                    <h3 class="fw-800 text-navy mb-0">1,405</h3>
+                    <div class="mt-2 text-muted small fw-semibold">
+                        En los últimos 30 días
+                    </div>
+                    <div class="kpi-bg-icon"><i class="material-icons">groups</i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-800 text-navy mb-0">Resumen de Ventas</h5>
+                    <select class="form-select border-0 bg-light w-auto fw-semibold cursor-pointer">
+                        <option value="7">Últimos 7 días</option>
+                        <option value="30">Últimos 30 días</option>
+                    </select>
+                </div>
+                <div class="card-body p-4">
+                    <div class="chart-container" style="position: relative; height:300px; width:100%">
+                        <canvas baseChart
+                            [data]="lineChartData"
+                            [options]="lineChartOptions"
+                            [type]="'line'">
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                    <h5 class="fw-800 text-navy mb-0">Top Categorías</h5>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-center">
+                    <div class="chart-container" style="position: relative; height:250px; width:100%">
+                        <canvas baseChart
+                            [data]="doughnutChartData"
+                            [options]="doughnutChartOptions"
+                            [type]="'doughnut'">
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white border-0 pt-4 pb-3 px-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-800 text-navy mb-0">Últimas Transacciones</h5>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3">Ver Todas</button>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 custom-table">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">ID Trans.</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                            <th class="text-end pe-4">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-4 fw-semibold text-navy">#TR-5042</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-sm bg-orange text-white rounded-circle d-flex align-items-center justify-content-center font-monospace" style="width: 32px; height:32px;">MA</div>
+                                    <span>María Rodríguez</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">Hoy, 14:30</td>
+                            <td class="fw-semibold">$ 45.50</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Completada</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="material-icons" style="font-size: 18px;">more_vert</i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 fw-semibold text-navy">#TR-5041</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-sm bg-navy text-white rounded-circle d-flex align-items-center justify-content-center font-monospace" style="width: 32px; height:32px;">JL</div>
+                                    <span>Juan López</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">Hoy, 13:15</td>
+                            <td class="fw-semibold">$ 120.00</td>
+                            <td><span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3">Pendiente</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="material-icons" style="font-size: 18px;">more_vert</i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 fw-semibold text-navy">#TR-5040</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-sm bg-purple text-white rounded-circle d-flex align-items-center justify-content-center font-monospace" style="width: 32px; height:32px;">CP</div>
+                                    <span>Carlos Pérez</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">Hoy, 11:05</td>
+                            <td class="fw-semibold">$ 15.20</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Completada</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="material-icons" style="font-size: 18px;">more_vert</i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 fw-semibold text-navy">#TR-5039</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar-sm bg-danger text-white rounded-circle d-flex align-items-center justify-content-center font-monospace" style="width: 32px; height:32px;">AR</div>
+                                    <span>Ana Ruiz</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">Ayer, 18:40</td>
+                            <td class="fw-semibold">$ 85.00</td>
+                            <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3">Cancelada</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle"><i class="material-icons" style="font-size: 18px;">more_vert</i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+      <h2 class="mb-1 fw-bold text-dark">Registro de Ventas</h2>
+      <p class="text-muted mb-0">Administración de ingresos y facturación</p>
+    </div>
+    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#ventaModal" (click)="nuevo()">
+      <i class="bi bi-bag-plus me-2"></i>Nueva Venta
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="alert custom-alert show shadow-sm fade-in" role="alert">
+    <i class="bi bi-check-circle-fill me-2 text-success"></i>
+    <strong class="text-dark">{{ mensaje }}</strong>
+    <button type="button" class="btn-close" (click)="mensaje = ''" aria-label="Close"></button>
+  </div>
+
+  <div class="card shadow border-0 fade-in data-card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4">ID Trans.</th>
+              <th>Fecha</th>
+              <th>Total ($)</th>
+              <th>Cliente (ID)</th>
+              <th>Vendedor (ID)</th>
+              <th class="text-center pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let vta of ventas">
+              <td class="ps-4 text-muted">#{{ vta.id_venta || vta.id }}</td>
+              <td><span class="fw-bold">{{ vta.fecha }}</span></td>
+              <td><span class="text-primary fw-bold">${{ vta.total }}</span></td>
+              <td><span class="badge bg-secondary">Cliente #{{ vta.id_cliente }}</span></td>
+              <td><span class="badge bg-secondary">Vendedor #{{ vta.id_usuario }}</span></td>
+              <td class="text-center pe-4">
+                <button class="btn btn-icon btn-edit me-2" title="Editar" data-bs-toggle="modal"
+                  data-bs-target="#ventaModal" (click)="editar(vta)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-icon btn-delete" title="Eliminar" (click)="eliminar(vta.id_venta || vta.id)">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="ventas.length === 0">
+              <td colspan="6" class="text-center text-muted py-5">
+                <i class="bi bi-receipt display-4 d-block mb-3 opacity-50"></i>
+                No hay ventas registradas aún.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="ventaModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold" id="modalLabel">
+          {{ editingId ? 'Editar' : 'Registrar Nueva' }} Venta
+        </h5>
+        <button type="button" class="btn-close bg-light rounded-circle" data-bs-dismiss="modal" aria-label="Close" id="btnCerrarModal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form>
+          <div class="form-floating mb-3 custom-form-group">
+            <input type="date" class="form-control" name="fecha" [(ngModel)]="objVenta.fecha" required [ngClass]="{'is-invalid': validarFormulario && !objVenta.fecha}">
+            <label>Fecha de Venta <span class="text-danger">*</span></label>
+            <div class="invalid-feedback ps-2">Requerido.</div>
+          </div>
+          <div class="form-floating mb-3 custom-form-group">
+            <input type="number" class="form-control" name="total" [(ngModel)]="objVenta.total" required [ngClass]="{'is-invalid': validarFormulario && !objVenta.total}" placeholder="0.00">
+            <label>Monto Total ($) <span class="text-danger">*</span></label>
+            <div class="invalid-feedback ps-2">Requerido.</div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-floating mb-3 custom-form-group">
+                <input type="number" class="form-control" name="id_cliente" [(ngModel)]="objVenta.id_cliente" required [ngClass]="{'is-invalid': validarFormulario && !objVenta.id_cliente}" placeholder="Ej. 1">
+                <label>ID Cliente <span class="text-danger">*</span></label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-floating mb-3 custom-form-group">
+                <input type="number" class="form-control" name="id_usuario" [(ngModel)]="objVenta.id_usuario" required [ngClass]="{'is-invalid': validarFormulario && !objVenta.id_usuario}" placeholder="Ej. 1">
+                <label>ID Vendedor (User) <span class="text-danger">*</span></label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-top-0 pt-0 justify-content-between px-4 pb-4">
+        <button type="button" class="btn btn-light shadow-sm fw-bold px-4" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary shadow fw-bold px-5 btn-save" (click)="guardar()">
+          <i class="bi bi-save me-2"></i> {{ editingId ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

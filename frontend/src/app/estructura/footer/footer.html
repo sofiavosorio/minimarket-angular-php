@@ -1,0 +1,13 @@
+<div class="sidebar-footer">
+    <div class="user-info">
+        <div class="user-avatar">{{ nombre ? (nombre | slice:0:1) : 'U' }}</div>
+        <div class="user-details">
+            <div class="user-name">{{ nombre || 'Usuario Vistazo' }}</div>
+            <div class="user-role">Administrador</div>
+        </div>
+    </div>
+    <button class="btn-logout" (click)="logout()">
+        <i class="material-icons">logout</i>
+        <span>Cerrar Sesión</span>
+    </button>
+</div>

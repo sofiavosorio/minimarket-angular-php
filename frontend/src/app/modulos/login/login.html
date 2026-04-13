@@ -1,0 +1,34 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo">
+                <div class="logo-icon">🛒</div>
+                <h1>MiniMarket Pro</h1>
+            </div>
+            <p class="subtitle">Sistema de Gestión Comercial</p>
+        </div>
+
+        <form class="login-form">
+            <div *ngIf="error" class="alert custom-alert show shadow-sm fade-in bg-danger text-white border-0 py-2 mb-3" style="font-size: 0.9rem; border-radius: 8px;">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Usuario o contraseña incorrectos.</strong>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Usuario</label>
+                <input type="text" class="form-control" name="usuario" [(ngModel)]="usuario" (keydown)="consulta($event.keyCode)" placeholder="Ej: admin" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Contraseña</label>
+                <input type="password" class="form-control" name="contrasena" [(ngModel)]="contrasena" (keydown)="consulta($event.keyCode)" placeholder="••••••••" required>
+            </div>
+
+            <button type="button" class="btn-login" (click)="consulta('')">Iniciar Sesión</button>
+        </form>
+
+        <div class="login-footer">
+            <p>© 2026 MiniMarket Pro. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</div>

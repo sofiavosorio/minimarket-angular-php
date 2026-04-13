@@ -1,0 +1,151 @@
+/* =========================================
+   MINIMARKET PRO - Global Styles & Theme
+   ========================================= */
+
+/* === CUSTOM PROPERTIES === */
+:root {
+  --mm-orange: #FF6B00;
+  --mm-orange-dark: #E05A00;
+  --mm-orange-light: #FF8C38;
+  --mm-navy: #1A1A2E;
+  --mm-navy-light: #16213E;
+  --mm-gold: #FFD700;
+  --mm-green: #00C851;
+  --mm-red: #FF3E3E;
+  --mm-cyan: #00D4FF;
+  --mm-purple: #845EF7;
+  --mm-bg: #F0F2F5;
+  --mm-card-bg: #FFFFFF;
+  --mm-text: #2D3748;
+  --mm-text-muted: #718096;
+  --mm-border: #E2E8F0;
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === BASE === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--mm-text);
+  background: var(--mm-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mm-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mm-orange);
+  border-radius: 10px;
+}
+
+/* === BOOTSTRAP OVERRIDES === */
+.btn-primary {
+  background-color: var(--mm-orange) !important;
+  border-color: var(--mm-orange) !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--mm-orange-dark) !important;
+  border-color: var(--mm-orange-dark) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.35) !important;
+}
+
+.btn-outline-primary {
+  color: var(--mm-orange) !important;
+  border-color: var(--mm-orange) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--mm-orange) !important;
+  color: #fff !important;
+}
+
+/* === UTILITY CLASSES === */
+.text-orange {
+  color: var(--mm-orange) !important;
+}
+
+.text-gold {
+  color: var(--mm-gold) !important;
+}
+
+.bg-orange {
+  background-color: var(--mm-orange) !important;
+}
+
+.bg-navy {
+  background-color: var(--mm-navy) !important;
+}
+
+.fw-800 {
+  font-weight: 800 !important;
+}
+
+/* === CARD HOVER ANIMATION === */
+.card-hover {
+  transition: var(--transition);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* === BADGE PULSE === */
+.badge-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* === GRADIENT BACKGROUNDS === */
+.gradient-orange {
+  background: linear-gradient(135deg, var(--mm-orange) 0%, var(--mm-orange-light) 100%);
+}
+
+.gradient-navy {
+  background: linear-gradient(135deg, var(--mm-navy) 0%, var(--mm-navy-light) 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #00C851 0%, #00A844 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #845EF7 0%, #6741D9 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #00D4FF 0%, #0096B4 100%);
+}
